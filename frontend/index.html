@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PredictX AI</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Predict<span>X</span> AI</div>
+    <div class="tagline">Upload data. Train a model. Get predictions.</div>
+  </header>
+
+  <main class="container">
+
+    <!-- Step 1: Upload -->
+    <section class="card" id="step-upload">
+      <div class="step-head">
+        <span class="step-num">1</span>
+        <h2>Upload your CSV</h2>
+      </div>
+      <p class="hint">Max 10 MB. Include at least 10 rows and 2 columns.</p>
+      <div class="upload-row">
+        <input type="file" id="csvFile" accept=".csv" />
+        <button id="uploadBtn" class="btn">Upload</button>
+      </div>
+      <div id="uploadStatus" class="status"></div>
+      <div id="previewWrap" class="table-wrap hidden"></div>
+    </section>
+
+    <!-- Step 2: Train -->
+    <section class="card disabled" id="step-train">
+      <div class="step-head">
+        <span class="step-num">2</span>
+        <h2>Train a model</h2>
+      </div>
+      <div class="form-grid">
+        <label>
+          Target column (what to predict)
+          <select id="targetColumn"></select>
+        </label>
+        <label>
+          Task type
+          <select id="taskType">
+            <option value="">Auto-detect</option>
+            <option value="classification">Classification</option>
+            <option value="regression">Regression</option>
+          </select>
+        </label>
+        <label>
+          Algorithm
+          <select id="modelName">
+            <option value="random_forest">Random Forest</option>
+            <option value="gradient_boosting">Gradient Boosting</option>
+            <option value="linear">Linear / Logistic</option>
+          </select>
+        </label>
+      </div>
+      <button id="trainBtn" class="btn">Train model</button>
+      <div id="trainStatus" class="status"></div>
+      <div id="resultsWrap" class="hidden">
+        <h3>Metrics</h3>
+        <div id="metrics" class="metrics"></div>
+        <h3>Feature importance</h3>
+        <div id="importance" class="importance"></div>
+      </div>
+    </section>
+
+    <!-- Step 3: Predict -->
+    <section class="card disabled" id="step-predict">
+      <div class="step-head">
+        <span class="step-num">3</span>
+        <h2>Make a prediction</h2>
+      </div>
+      <p class="hint">Fill in the values for each feature, then predict.</p>
+      <div id="predictForm" class="form-grid"></div>
+      <button id="predictBtn" class="btn">Predict</button>
+      <div id="predictStatus" class="status"></div>
+      <div id="predictResult" class="result hidden"></div>
+    </section>
+
+  </main>
+
+  <footer class="footer">PredictX AI &middot; FastAPI + scikit-learn</footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
