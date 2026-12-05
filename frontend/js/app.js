@@ -136,7 +136,7 @@ function renderMetrics(metrics) {
     .map(
       ([name, value]) => `
         <div class="metric">
-          <div class="value">${escapeHtml(value)}</div>
+          <div class="value">${escapeHtml(typeof value === "number" ? Number(value.toFixed(3)) : value)}</div>
           <div class="name">${escapeHtml(name)}</div>
         </div>`
     )
@@ -309,3 +309,22 @@ async function handlePredict() {
 $("uploadBtn").addEventListener("click", handleUpload);
 $("trainBtn").addEventListener("click", handleTrain);
 $("predictBtn").addEventListener("click", handlePredict);
+
+/* ---------- Page switcher ---------- */
+
+(function () {
+  var DEFAULT_PAGE = "home";
+  var pgs = Array.prototype.slice.call(document.querySelectorAll("section.page"));
+  var links = Array.prototype.slice.call(document.querySelectorAll("nav a"));
+
+  function route() {
+    var h = (location.hash || "#" + DEFAULT_PAGE).slice(1);
+    var id = pgs.some(function (p) { return p.id === h; }) ? h : DEFAULT_PAGE;
+    pgs.forEach(function (p) { p.classList.toggle("on", p.id === id); });
+    links.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + id); });
+    window.scrollTo(0, 0);
+  }
+
+  window.addEventListener("hashchange", route);
+  route();
+})();

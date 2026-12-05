@@ -5,85 +5,163 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PredictX AI</title>
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/theme.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">Predict<span>X</span> AI</div>
-    <div class="tagline">Upload data. Train a model. Get predictions.</div>
-  </header>
+  <nav>
+    <span class="logo">PredictX AI</span>
+    <a href="#home">Home</a>
+    <a href="#upload">Upload</a>
+    <a href="#train">Train</a>
+    <a href="#predict">Predict</a>
+    <a href="#arch">Architecture</a>
+    <a href="#roadmap">Roadmap</a>
+  </nav>
 
-  <main class="container">
+  <main>
+
+    <!-- Home -->
+    <section class="page" id="home">
+      <p class="mu">Full-stack machine learning platform</p>
+      <h1>Upload data. Train a model.<br><span class="grad">Get predictions in seconds.</span></h1>
+      <p class="mu" style="max-width:620px">A no-code ML web app and REST API. It detects the task, preprocesses your data, trains a model, and serves predictions with probabilities.</p>
+      <a class="btn" href="#upload">Get started</a>
+      <a class="btn alt" href="/docs" target="_blank">API docs</a>
+      <div class="grid" style="margin-top:24px">
+        <div class="card"><h3>Smart ingestion</h3><p class="mu">CSV validation and automatic classification vs. regression detection.</p></div>
+        <div class="card"><h3>Auto preprocessing</h3><p class="mu">Missing values, scaling and one-hot encoding in one pipeline.</p></div>
+        <div class="card"><h3>Explainable</h3><p class="mu">Metrics and feature importance after every run.</p></div>
+        <div class="card"><h3>API first</h3><p class="mu">FastAPI with interactive Swagger docs.</p></div>
+      </div>
+      <p style="margin-top:20px"><span class="tag">FastAPI</span><span class="tag">scikit-learn</span><span class="tag">pandas</span><span class="tag">pytest</span></p>
+    </section>
 
     <!-- Step 1: Upload -->
-    <section class="card" id="step-upload">
-      <div class="step-head">
-        <span class="step-num">1</span>
-        <h2>Upload your CSV</h2>
+    <section class="page" id="upload">
+      <div class="card" id="step-upload">
+        <div class="step-head">
+          <span class="step-num">1</span>
+          <h2>Upload your CSV</h2>
+        </div>
+        <p class="hint">Max 10 MB. Include at least 10 rows and 2 columns.</p>
+        <div class="upload-row">
+          <input type="file" id="csvFile" accept=".csv" />
+          <button id="uploadBtn" class="btn">Upload</button>
+        </div>
+        <div id="uploadStatus" class="status"></div>
+        <div id="previewWrap" class="table-wrap hidden"></div>
       </div>
-      <p class="hint">Max 10 MB. Include at least 10 rows and 2 columns.</p>
-      <div class="upload-row">
-        <input type="file" id="csvFile" accept=".csv" />
-        <button id="uploadBtn" class="btn">Upload</button>
-      </div>
-      <div id="uploadStatus" class="status"></div>
-      <div id="previewWrap" class="table-wrap hidden"></div>
+      <p><a class="btn alt" href="#home">← Back</a><a class="btn" href="#train">Next: Train →</a></p>
     </section>
 
     <!-- Step 2: Train -->
-    <section class="card disabled" id="step-train">
-      <div class="step-head">
-        <span class="step-num">2</span>
-        <h2>Train a model</h2>
+    <section class="page" id="train">
+      <div class="card disabled" id="step-train">
+        <div class="step-head">
+          <span class="step-num">2</span>
+          <h2>Train a model</h2>
+        </div>
+        <div class="form-grid">
+          <label>
+            Target column (what to predict)
+            <select id="targetColumn"></select>
+          </label>
+          <label>
+            Task type
+            <select id="taskType">
+              <option value="">Auto-detect</option>
+              <option value="classification">Classification</option>
+              <option value="regression">Regression</option>
+            </select>
+          </label>
+          <label>
+            Algorithm
+            <select id="modelName">
+              <option value="random_forest">Random Forest</option>
+              <option value="gradient_boosting">Gradient Boosting</option>
+              <option value="linear">Linear / Logistic</option>
+            </select>
+          </label>
+        </div>
+        <button id="trainBtn" class="btn">Train model</button>
+        <div id="trainStatus" class="status"></div>
+        <div id="resultsWrap" class="hidden">
+          <h3>Metrics</h3>
+          <div id="metrics" class="metrics"></div>
+          <h3>Feature importance</h3>
+          <div id="importance" class="importance"></div>
+        </div>
       </div>
-      <div class="form-grid">
-        <label>
-          Target column (what to predict)
-          <select id="targetColumn"></select>
-        </label>
-        <label>
-          Task type
-          <select id="taskType">
-            <option value="">Auto-detect</option>
-            <option value="classification">Classification</option>
-            <option value="regression">Regression</option>
-          </select>
-        </label>
-        <label>
-          Algorithm
-          <select id="modelName">
-            <option value="random_forest">Random Forest</option>
-            <option value="gradient_boosting">Gradient Boosting</option>
-            <option value="linear">Linear / Logistic</option>
-          </select>
-        </label>
-      </div>
-      <button id="trainBtn" class="btn">Train model</button>
-      <div id="trainStatus" class="status"></div>
-      <div id="resultsWrap" class="hidden">
-        <h3>Metrics</h3>
-        <div id="metrics" class="metrics"></div>
-        <h3>Feature importance</h3>
-        <div id="importance" class="importance"></div>
-      </div>
+      <p><a class="btn alt" href="#upload">← Back</a><a class="btn" href="#predict">Next: Predict →</a></p>
     </section>
 
     <!-- Step 3: Predict -->
-    <section class="card disabled" id="step-predict">
-      <div class="step-head">
-        <span class="step-num">3</span>
-        <h2>Make a prediction</h2>
+    <section class="page" id="predict">
+      <div class="card disabled" id="step-predict">
+        <div class="step-head">
+          <span class="step-num">3</span>
+          <h2>Make a prediction</h2>
+        </div>
+        <p class="hint">Fill in the values for each feature, then predict.</p>
+        <div id="predictForm" class="form-grid"></div>
+        <button id="predictBtn" class="btn">Predict</button>
+        <div id="predictStatus" class="status"></div>
+        <div id="predictResult" class="result hidden"></div>
       </div>
-      <p class="hint">Fill in the values for each feature, then predict.</p>
-      <div id="predictForm" class="form-grid"></div>
-      <button id="predictBtn" class="btn">Predict</button>
-      <div id="predictStatus" class="status"></div>
-      <div id="predictResult" class="result hidden"></div>
+      <p><a class="btn alt" href="#train">← Back</a><a class="btn" href="#home">Back to start ↺</a></p>
+    </section>
+    <!-- Architecture -->
+    <section class="page" id="arch">
+      <h2>Architecture</h2>
+      <div class="flow">
+        <div class="card">Browser UI</div><i>→</i>
+        <div class="card">FastAPI routes</div><i>→</i>
+        <div class="card">Services</div><i>→</i>
+        <div class="card">scikit-learn Pipeline</div><i>→</i>
+        <div class="card">Saved models</div>
+      </div>
+      <div class="grid">
+        <div class="card"><h3>POST /api/upload</h3><p class="mu">Validates the CSV and returns a file_id.</p></div>
+        <div class="card"><h3>POST /api/train</h3><p class="mu">Fits the pipeline and returns a model_id with metrics.</p></div>
+        <div class="card"><h3>POST /api/predict</h3><p class="mu">Single prediction with class probabilities.</p></div>
+        <div class="card"><h3>GET /api/models</h3><p class="mu">Lists and inspects saved models.</p></div>
+      </div>
+      <p class="mu">Routes stay thin, business logic lives in services, Pydantic validates every request, and settings come from environment variables.</p>
+      <p><a class="btn alt" href="#home">← Back</a><a class="btn" href="#roadmap">Next: Roadmap →</a></p>
     </section>
 
+    <!-- Roadmap -->
+    <section class="page" id="roadmap">
+      <h2>Roadmap</h2>
+      <div class="grid">
+        <div class="card"><h3>Docker + CI/CD</h3><p class="mu">Dockerfile and GitHub Actions running tests on every push.</p></div>
+        <div class="card"><h3>Auth + database</h3><p class="mu">JWT login and PostgreSQL for users and model metadata.</p></div>
+        <div class="card"><h3>Async training</h3><p class="mu">Background jobs with progress status for large files.</p></div>
+        <div class="card"><h3>Better ML</h3><p class="mu">Cross-validation, hyperparameter search and SHAP explanations.</p></div>
+        <div class="card"><h3>MLOps</h3><p class="mu">MLflow experiment tracking and model versioning.</p></div>
+        <div class="card"><h3>Rich frontend</h3><p class="mu">Charts, batch prediction and downloadable results.</p></div>
+      </div>
+      <p><a class="btn alt" href="#arch">← Back</a><a class="btn" href="#home">Back to start ↺</a></p>
+    </section>
   </main>
 
   <footer class="footer">PredictX AI &middot; FastAPI + scikit-learn</footer>
-
-  <script src="js/app.js"></script>
+  <script>
+(function () {
+  var DEFAULT_PAGE = "home";
+  var pgs = [].slice.call(document.querySelectorAll("section.page"));
+  var links = [].slice.call(document.querySelectorAll("nav a"));
+  function route() {
+    var h = (location.hash || "#" + DEFAULT_PAGE).slice(1);
+    var id = pgs.some(function (p) { return p.id === h; }) ? h : DEFAULT_PAGE;
+    pgs.forEach(function (p) { p.classList.toggle("on", p.id === id); });
+    links.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + id); });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+<script src="js/app.js"></script>
 </body>
 </html>
