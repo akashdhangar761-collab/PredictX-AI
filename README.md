@@ -1,99 +1,71 @@
 # PredictX AI
+![CI](https://github.com/Akash-tech27/predictx-ai/actions/workflows/ci.yml/badge.svg)
+No-code machine learning web app and REST API. Upload a CSV, train a model, and get predictions with class probabilities in seconds.
 
-A simple machine learning web app. Upload a CSV, train a model, and get predictions through a browser UI or a REST API.
+**[Live demo](https://predictx-ai.onrender.com)** · **[API docs](https://predictx-ai.onrender.com/docs)**
 
-**Stack:** FastAPI, scikit-learn, pandas, plain HTML/CSS/JS.
+> The demo runs on a free tier, so the first load can take about a minute to wake up. Uploaded files and trained models are cleared on restart.
 
-## Features
+![Demo](docs/images/demo.gif)
 
-- CSV upload with validation and data preview
-- Auto-detection of classification vs. regression (or choose manually)
-- Three algorithms: Random Forest, Gradient Boosting, Linear/Logistic
-- Automatic preprocessing: missing values, scaling, one-hot encoding
-- Metrics and feature importance after training
-- Single predictions with class probabilities
-- Interactive API docs at `/docs`
+| Home | Train | Predict |
+|---|---|---|
+| ![Home](docs/images/home.png) | ![Train](docs/images/train.png) | ![Predict](docs/images/predict.png) |
 
-## Project Structure
+## What it does
 
-```
-predictx-ai/
-├── backend/
-│   ├── app/
-│   │   ├── main.py          # FastAPI app
-│   │   ├── config.py        # Settings
-│   │   ├── schemas.py       # Request/response models
-│   │   ├── routes/          # upload, train, predict
-│   │   ├── services/        # data and model logic
-│   │   └── utils/           # helpers
-│   ├── data/uploads/        # uploaded CSVs
-│   ├── models/              # saved models
-│   ├── tests/               # pytest tests
-│   ├── pytest.ini
-│   └── requirements.txt
-└── frontend/
-    ├── index.html
-    ├── css/style.css
-    └── js/app.js
-```
+- Validates CSV uploads (size, row and column checks) and shows a data preview
+- Detects classification vs. regression automatically, or lets you choose
+- Trains Random Forest, Gradient Boosting, or Linear/Logistic models
+- Preprocesses data automatically: missing values, scaling, one-hot encoding
+- Reports metrics and feature importance after training
+- Serves single predictions with class probabilities through a browser UI or REST API
 
-## Setup (Windows PowerShell)
+## Tech stack
 
-```powershell
-cd backend
-python -m venv venv
-.\venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-```
+Python · FastAPI · scikit-learn · pandas · Pydantic · pytest · HTML/CSS/JavaScript
 
-Optional: copy the settings template from the project root.
+## Architecture
 
-```powershell
-Copy-Item ..\.env.example ..\.env
-```
+Browser UI → FastAPI routes → services (data, model) → scikit-learn Pipeline → saved models
 
-## Run
-
-From the `backend` folder with the virtual environment active:
-
-```powershell
-uvicorn app.main:app --reload
-```
-
-- App: http://127.0.0.1:8000/
-- API docs: http://127.0.0.1:8000/docs
-- Health check: http://127.0.0.1:8000/api/health
-
-## Usage
-
-1. **Upload** a CSV (at least 10 rows and 2 columns, max 10 MB).
-2. **Train**: pick the target column, task type, and algorithm.
-3. **Predict**: fill in the feature values and get a result.
+Routes stay thin, business logic lives in services, Pydantic validates every request, and settings are read from environment variables.
 
 ## API
 
-| Method | Endpoint             | Purpose                          |
-|--------|----------------------|----------------------------------|
-| POST   | `/api/upload`        | Upload a CSV, returns `file_id`  |
-| POST   | `/api/train`         | Train a model, returns `model_id`|
-| POST   | `/api/predict`       | Single prediction                |
-| GET    | `/api/models`        | List saved models                |
-| GET    | `/api/models/{id}`   | Model details and metrics        |
-| GET    | `/api/health`        | Health check                     |
+| Method | Endpoint | Purpose |
+|--------|----------|---------|
+| POST | `/api/upload` | Upload a CSV, returns `file_id` |
+| POST | `/api/train` | Train a model, returns `model_id` and metrics |
+| POST | `/api/predict` | Single prediction |
+| GET | `/api/models` | List saved models |
+| GET | `/api/models/{id}` | Model details and metrics |
+| GET | `/api/health` | Health check |
+
+## Run locally (Windows PowerShell)
+
+    cd backend
+    python -m venv venv
+    .\venv\Scripts\Activate.ps1
+    pip install -r requirements.txt
+    uvicorn app.main:app --reload
+
+Open http://127.0.0.1:8000/ (API docs at `/docs`).
 
 ## Tests
 
-```powershell
-cd backend
-pytest -v
-```
+    cd backend
+    pytest -v
 
 ## Configuration
 
-Settings can be overridden in a `.env` file in the project root: `DEBUG`, `MAX_UPLOAD_MB`, `TEST_SIZE`, `RANDOM_STATE`, `CORS_ORIGINS`.
+Copy `.env.example` to `.env` and adjust: `DEBUG`, `MAX_UPLOAD_MB`, `TEST_SIZE`, `RANDOM_STATE`, `CORS_ORIGINS`.
 
-## Notes
+## Roadmap
 
-- Python 3.13 works with the `>=` versions in `requirements.txt`.
-- Uploaded files and trained models are stored locally and are not committed to Git.
-- Set `CORS_ORIGINS` to your real frontend URL before deploying publicly.
+- [ ] Docker and GitHub Actions CI
+- [ ] User accounts and PostgreSQL storage
+- [ ] Background training jobs for large files
+- [ ] Cross-validation and SHAP explanations
+- [ ] MLflow experiment tracking
+- [ ] Batch prediction and downloadable results
